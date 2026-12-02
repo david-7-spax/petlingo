@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PetLingo — aprenda inglês com seu pet</title>
+  <meta name="description" content="Aprenda inglês em pequenas lições e cuide do seu companheiro virtual no PetLingo.">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PetLingo — aprenda inglês com seu pet">
+  <meta property="og:description" content="Uma trilha de inglês curtinha, com mascote, missões e XP.">
+  <meta property="og:image" content="">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="">
+  
+  <meta name="theme-color" content="#f5a623">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="PetLingo">
+  
+  <style>
+    :root{--ink:#27332e;--muted:#718078;--green:#4c9a68;--green-dark:#337a4d;--cream:#fffaf0;--line:#e8eadf;--orange:#f5a623;--soft:#eef7ed;--red:#d65c58}
+    *{box-sizing:border-box} body{margin:0;background:#f7f8f2;color:var(--ink);font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.45}
+    button{font:inherit;cursor:pointer} .app{max-width:1040px;margin:0 auto;min-height:100vh;padding:18px 18px 40px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px 20px}.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;letter-spacing:-.5px}.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:#e9f5e9;font-size:23px}.streak{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-weight:800;font-size:14px}
+    main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.85fr);gap:20px;align-items:start}.left{display:grid;gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 5px 18px #28362808}.welcome{padding:25px;background:linear-gradient(135deg,#fffdf6,#f1f9ed);position:relative;overflow:hidden}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.1px;font-weight:900;color:var(--green-dark)}h1{font-size:clamp(27px,5vw,40px);line-height:1.1;letter-spacing:-1px;margin:9px 0 10px;max-width:620px}.welcome p{color:#68756e;margin:0 0 18px;max-width:550px}.btn{border:0;border-radius:14px;min-height:48px;padding:12px 18px;font-weight:900;background:var(--green);color:white;box-shadow:0 4px 0 var(--green-dark);transition:transform .12s,box-shadow .12s}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green-dark)}.btn.secondary{background:#fff;color:var(--green-dark);box-shadow:0 3px 0 #d9e6d8;border:1px solid #e4ede3}.lesson-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.section-title{margin:0;font-size:20px;letter-spacing:-.3px}.small{color:var(--muted);font-size:14px}.path{padding:20px}.unit{display:flex;gap:13px;align-items:center;background:#f7fbf5;padding:14px;border-radius:17px;border:1px solid #edf1e9}.unit-icon{width:48px;height:48px;display:grid;place-items:center;background:#e4f2e3;border-radius:16px;font-size:25px;flex:none}.unit h3{margin:0;font-size:16px}.unit p{margin:3px 0 0;color:var(--muted);font-size:14px}.lesson-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}.lesson{border:1px solid var(--line);background:#fff;border-radius:16px;min-height:98px;padding:13px;text-align:left;color:var(--ink)}.lesson strong{display:block;font-size:15px}.lesson span{display:block;color:var(--muted);font-size:13px;margin-top:5px}.lesson .number{display:inline-grid;place-items:center;width:25px;height:25px;background:#f3f5ed;border-radius:9px;margin-bottom:8px;font-size:13px;font-weight:900}.lesson:disabled{opacity:.55;cursor:not-allowed}.side{display:grid;gap:18px}.pet-card{padding:20px;text-align:center;background:linear-gradient(180deg,#fff,#fffaf0)}.pet-stage{min-height:166px;border-radius:20px;background:radial-gradient(ellipse at 50% 90%,#e8f3e1 0 36%,transparent 37%),linear-gradient(#f7fbf4,#fffaf0);display:grid;place-items:center;position:relative;margin-bottom:14px}.pet-emoji{font-size:86px;filter:drop-shadow(0 7px 5px #4a684422);animation:bob 2.6s ease-in-out infinite}.bubble{position:absolute;top:12px;right:10px;max-width:150px;background:white;border:1px solid var(--line);border-radius:14px;padding:8px 10px;font-size:13px;font-weight:700;box-shadow:0 4px 10px #1f2c1f0a}.pet-card h2{font-size:18px;margin:2px 0 3px}.pet-card>p{color:var(--muted);font-size:14px;margin:0 0 14px}.pet-picker{display:flex;justify-content:center;gap:8px}.pet-choice{width:48px;height:48px;border-radius:15px;border:2px solid transparent;background:#f6f7f0;font-size:25px}.pet-choice[aria-pressed="true"]{border-color:var(--green);background:#eef7ed}.stats{padding:18px}.stats .section-title{font-size:17px;margin-bottom:13px}.stat-line{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #f0f1eb;font-size:14px}.stat-line strong{font-size:15px}.progress-track{height:9px;border-radius:99px;background:#eef1e9;overflow:hidden;margin:5px 0 4px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#80c56f,#4c9a68);border-radius:99px;transition:width .3s}.footnote{font-size:12px;line-height:1.4;color:#829087;margin:14px 2px 0}.screen{position:fixed;inset:0;background:#f7f8f2;z-index:5;display:none;overflow:auto;padding:18px}.screen.open{display:block}.lesson-shell{max-width:650px;margin:0 auto;min-height:calc(100vh - 36px);display:flex;flex-direction:column}.lesson-top{display:flex;align-items:center;gap:12px;padding:7px 0 24px}.close{border:0;background:transparent;color:#607067;font-size:25px;min-width:44px;min-height:44px}.bar{height:12px;background:#e6eae1;border-radius:99px;flex:1;overflow:hidden}.bar span{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .25s}.hearts{font-weight:900;color:#e56560;white-space:nowrap}.question-area{padding:14px 0;flex:1}.question-area h2{font-size:clamp(24px,5vw,34px);line-height:1.2;margin:12px 0 8px}.prompt{font-size:17px;color:#647168;margin:0 0 18px}.prompt-card{border:1px solid var(--line);background:#fff;border-radius:20px;padding:17px;font-size:22px;font-weight:900;margin:15px 0}.answers{display:grid;gap:10px}.answer{min-height:56px;text-align:left;background:white;border:2px solid #e7eae3;border-radius:16px;padding:13px 15px;color:var(--ink);font-weight:750}.answer[aria-pressed="true"]{border-color:#79b77e;background:#f4fbf2}.answer.correct{border-color:#69b978;background:#edf8ec}.answer.wrong{border-color:#e68c83;background:#fff1ef}.feedback{min-height:52px;margin:12px 0 0;padding:12px 14px;border-radius:14px;font-weight:750;display:none}.feedback.show{display:block}.feedback.good{background:#edf8ec;color:#337a4d}.feedback.bad{background:#fff1ef;color:#a44640}.lesson-bottom{padding:14px 0 4px;border-top:1px solid var(--line)}.lesson-bottom .btn{width:100%}.lesson-bottom .btn:disabled{opacity:.45;cursor:not-allowed}.finish{text-align:center;padding:34px 10px}.finish .big{font-size:74px}.finish h2{font-size:30px;margin:8px 0}.finish p{color:var(--muted)}
+    .audio-btn{min-height:44px;margin:-3px 0 14px;padding:8px 14px;border:1px solid #dce9d9;border-radius:13px;background:#eef7ed;color:var(--green-dark);font-weight:850}.audio-btn:disabled{opacity:.55;cursor:not-allowed}
+    /* Keep the exercise in the page flow so it can be scrolled on short mobile screens. */
+    .screen{position:static;inset:auto;overflow:visible;padding:16px;min-height:100dvh}.screen.open{display:block}.lesson-shell{min-height:0}.question-area{flex:none}.lesson-bottom{margin-top:14px;padding-bottom:24px}button{touch-action:manipulation}body.in-lesson .app{display:none}
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+    @media(min-width:780px){.app{padding:26px 24px 50px}.welcome{padding:32px}.lesson-row{gap:13px}}
+    @media(max-width:680px){main{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr;align-items:stretch}.pet-card{grid-column:1/-1}.pet-stage{min-height:145px}.lesson-row{grid-template-columns:1fr}.lesson{min-height:70px;display:grid;grid-template-columns:35px 1fr;align-items:center;column-gap:10px}.lesson .number{grid-row:span 2;margin:0}.lesson span{margin-top:1px}.path{padding:17px}.welcome{padding:22px}.app{padding:13px 14px 32px}}
+    @media(max-width:390px){.side{grid-template-columns:1fr}.pet-card{grid-column:auto}.streak{font-size:12px;padding:7px 10px}.brand{font-size:18px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header><div class="brand"><span class="brand-mark">🐾</span> PetLingo</div><div class="streak">🔥 <span id="streak">0</span> dias</div></header>
+    <main>
+      <div class="left">
+        <section class="card welcome">
+          <div class="eyebrow">Sua aventura de inglês começa aqui</div>
+          <h1>Aprenda um pouquinho.<br>Cuide do seu pet.</h1>
+          <p>Missões rápidas, palavras úteis e um companheiro que comemora cada passo com você.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="startBtn">Começar missão <span aria-hidden="true">→</span></button><a href="voice.html" style="display:inline-flex;align-items:center;min-height:48px;border:1px solid #d9e6d8;border-radius:14px;padding:12px 18px;font-weight:900;background:#fff;color:#337a4d;text-decoration:none;box-shadow:0 3px 0 #d9e6d8">🎙️ Conversar com o pet</a></div>
+        </section>
+        <section class="card path">
+          <div class="lesson-head"><div><div class="eyebrow">Trilha de hoje</div><h2 class="section-title">Primeiros passos</h2></div><span class="small" id="xpLabel">0 XP</span></div>
+          <div class="unit" style="margin-top:14px"><div class="unit-icon">🌱</div><div><h3>Inglês do dia a dia</h3><p>Saudações e frases para começar</p></div></div>
+          <div class="lesson-row">
+            <button class="lesson" data-stage="0"><span class="number">1</span><strong>Hora de dizer oi</strong><span>3 perguntas · 1 min</span></button>
+            <button class="lesson" data-stage="1" disabled><span class="number">2</span><strong>Como você está?</strong><span>Desbloqueia depois</span></button>
+            <button class="lesson" data-stage="2" disabled><span class="number">3</span><strong>Meu primeiro diálogo</strong><span>Desbloqueia depois</span></button>
+          </div>
+        </section>
+      </div>
+      <aside class="side">
+        <section class="card pet-card">
+          <div class="pet-stage"><div class="bubble" id="petBubble">Oi! Vamos aprender? ✨</div><div class="pet-emoji" id="petEmoji" aria-label="Raposa companheira">🦊</div></div>
+          <h2 id="petName">Faísca, sua raposa</h2><p id="petMood">Seu companheiro de estudos está animado.</p>
+          <div class="small" style="margin-bottom:9px;font-weight:800">Escolha seu pet</div>
+          <div class="pet-picker" role="group" aria-label="Escolha um pet">
+            <button class="pet-choice" data-pet="fox" aria-label="Raposa" aria-pressed="true">🦊</button>
+            <button class="pet-choice" data-pet="cat" aria-label="Gato" aria-pressed="false">🐱</button>
+            <button class="pet-choice" data-pet="capy" aria-label="Lontra" aria-pressed="false">🦦</button>
+          </div>
+        </section>
+        <section class="card stats"><h2 class="section-title">Seu progresso</h2><div class="stat-line"><span>✨ Experiência</span><strong id="xpStat">0 XP</strong></div><div class="stat-line"><span>📚 Lições completas</span><strong id="lessonStat">0</strong></div><div class="stat-line"><span>🥕 Energia do pet</span><strong id="energy">100%</strong></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="small" id="progressText">Complete sua primeira missão!</div></section>
+      </aside>
+    </main>
+    <p class="footnote">Protótipo inicial: as falas do pet são demonstrativas e o progresso reinicia ao recarregar a página. Vamos poder atualizar este site juntos.</p>
+  </div>
+  <section class="screen" id="lessonScreen" aria-label="Lição">
+    <div class="lesson-shell">
+      <div class="lesson-top"><button class="close" id="closeLesson" aria-label="Fechar lição">×</button><div class="bar"><span id="lessonProgress"></span></div><div class="hearts">♥ <span id="hearts">3</span></div></div>
+      <div class="question-area" id="questionArea">
+        <div class="eyebrow">Missão 1 · Saudações</div><h2 id="questionTitle">Como se diz “Olá” em inglês?</h2><p class="prompt" id="questionPrompt">Escolha a resposta correta.</p><div class="prompt-card" id="questionCard">“Olá”</div><button class="audio-btn" id="audioBtn" type="button">🔊 Ouvir pronúncia</button><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div>
+      </div>
+      <div class="lesson-bottom"><button class="btn" id="continueBtn" disabled>Conferir resposta</button></div>
+    </div>
+  </section>
+  <noscript><p>Este protótipo precisa de JavaScript ativado para iniciar as missões.</p></noscript>
+  <script>
+    (()=>{
+      const pets={fox:{emoji:'🦊',name:'Faísca',kind:'raposa'},cat:{emoji:'🐱',name:'Mimi',kind:'gatinho'},capy:{emoji:'🦦',name:'Cacau',kind:'lontra'}};
+      const stages=[
+        {title:'Hora de dizer oi',questions:[
+          {title:'Como se diz “Olá” em inglês?',prompt:'Escolha a resposta correta.',card:'“Olá”',say:'Hello',answers:['Hello','Good night','Thank you'],correct:0,good:'Isso! “Hello” quer dizer “Olá”. Muito bem! 🐾',bad:'Quase! “Hello” é “Olá”. Vamos guardar essa palavra juntos.'},
+          {title:'O que significa “Good morning”?',prompt:'Leia a expressão e escolha o significado.',card:'Good morning ☀️',say:'Good morning',answers:['Boa noite','Bom dia','Até logo'],correct:1,good:'Acertou! “Good morning” é “Bom dia”. 🌞',bad:'Essa expressão é “Bom dia”. Você consegue!'},
+          {title:'Complete a frase:',prompt:'Escolha a palavra que falta.',card:'“Thank ___!” = “Obrigado(a)!”',say:'Thank you',answers:['you','hello','bye'],correct:0,good:'Perfeito! “Thank you” significa “Obrigado(a)”. 🎉',bad:'A frase certa é “Thank you!”. “You” completa a expressão.'}
+        ]},
+        {title:'Como você está?',questions:[
+          {title:'Como perguntar “Como você está?”',prompt:'Escolha a frase em inglês.',card:'“Como você está?”',say:'How are you?',answers:['How are you?','Who are you?','Where are you?'],correct:0,good:'Isso! “How are you?” é “Como você está?”.',bad:'A pergunta certa é “How are you?”.'},
+          {title:'O que quer dizer “I’m fine”?',prompt:'Escolha o significado.',card:'I’m fine 🙂',say:'I am fine',answers:['Estou bem','Estou com fome','Até amanhã'],correct:0,good:'Muito bem! “I’m fine” significa “Estou bem”.',bad:'“I’m fine” quer dizer “Estou bem”.'},
+          {title:'Complete: “I ___ happy!”',prompt:'Qual palavra completa a frase?',card:'I ___ happy! = Estou feliz!',say:'I am happy',answers:['am','is','are'],correct:0,good:'Boa! “I am happy” significa “Estou feliz!”.',bad:'Com “I”, usamos “am”: “I am happy”.'}
+        ]},
+        {title:'Meu primeiro diálogo',questions:[
+          {title:'Como dizer “Por favor”?',prompt:'Escolha a expressão correta.',card:'“Por favor”',say:'Please',answers:['Please','Sorry','Goodbye'],correct:0,good:'Isso! “Please” significa “Por favor”.',bad:'“Please” é “Por favor”.'},
+          {title:'Alguém diz “Thank you”. O que você responde?',prompt:'Escolha uma resposta educada.',card:'Thank you! 😊',say:'Thank you',answers:['You’re welcome','Good morning','I’m fine'],correct:0,good:'Perfeito! “You’re welcome” é “De nada”.',bad:'A resposta educada é “You’re welcome” (“De nada”).'},
+          {title:'Como se despedir?',prompt:'Escolha como dizer “Tchau” em inglês.',card:'“Tchau!”',say:'Goodbye',answers:['Goodbye','Please','Hello'],correct:0,good:'Arrasou! “Goodbye” significa “Tchau”. 🎉',bad:'“Goodbye” significa “Tchau”.'}
+        ]}
+      ];
+      let pet='fox',xp=0,done=0,energy=100,index=0,hearts=3,chosen=-1,score=0,finished=false,currentStage=0,earnedThisRun=0;
+      const initialQuestionArea=document.getElementById('questionArea').innerHTML;
+      const $=id=>document.getElementById(id);
+      function petSay(text){$('petBubble').textContent=text}
+      function updatePath(){document.querySelectorAll('.lesson').forEach((b,i)=>{b.disabled=i>done;b.querySelectorAll('span')[1].textContent=i<done?'Concluída ✓':i===done?'3 perguntas · 1 min':'Desbloqueia depois'});$('lessonStat').textContent=done;$('progressFill').style.width=(done/stages.length*100)+'%';$('progressText').textContent=done===stages.length?'Trilha completa! Você pode refazer as missões.':done===0?'Complete sua primeira missão!':'Etapa '+done+' de '+stages.length+' concluída — a próxima está liberada.';$('xpLabel').textContent=xp+' XP';$('xpStat').textContent=xp+' XP';$('energy').textContent=energy+'%' }
+      document.querySelectorAll('.pet-choice').forEach(b=>b.addEventListener('click',()=>{pet=b.dataset.pet;document.querySelectorAll('.pet-choice').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('petEmoji').textContent=pets[pet].emoji;$('petEmoji').setAttribute('aria-label',pets[pet].kind+' companheiro');$('petName').textContent=pets[pet].name+', '+(pet==='cat'?'seu gatinho':pet==='capy'?'sua lontra':'sua raposa');$('petMood').textContent='Seu companheiro de estudos está animado.';petSay('Oi! Vamos aprender? ✨')}));
+      function start(stageIndex){currentStage=stageIndex===undefined?(done<stages.length?done:0):stageIndex;if(currentStage>done)return;if(finished)$('questionArea').innerHTML=initialQuestionArea;index=0;hearts=3;chosen=-1;score=0;finished=false;$('lessonScreen').classList.add('open');document.body.classList.add('in-lesson');window.scrollTo(0,0);render()}
+      function render(){const qs=stages[currentStage].questions;if(index>=qs.length){showFinish();return}const q=qs[index];chosen=-1;$('questionArea').querySelector('.eyebrow').textContent='Etapa '+(currentStage+1)+' · '+stages[currentStage].title;$('hearts').textContent=hearts;$('lessonProgress').style.width=(index/qs.length*100)+'%';$('questionTitle').textContent=q.title;$('questionPrompt').textContent=q.prompt;$('questionCard').textContent=q.card;$('feedback').className='feedback';$('feedback').textContent='';$('continueBtn').disabled=true;$('continueBtn').textContent='Conferir resposta';$('answers').innerHTML='';$('audioBtn').disabled=!(window.speechSynthesis&&window.SpeechSynthesisUtterance);$('audioBtn').textContent=$('audioBtn').disabled?'Áudio indisponível neste navegador':'🔊 Ouvir pronúncia';q.answers.forEach((a,i)=>{const btn=document.createElement('button');btn.className='answer';btn.textContent=a;btn.setAttribute('aria-pressed','false');btn.addEventListener('click',()=>{if($('continueBtn').textContent!=='Conferir resposta')return;chosen=i;document.querySelectorAll('.answer').forEach(x=>x.setAttribute('aria-pressed','false'));btn.setAttribute('aria-pressed','true');$('continueBtn').disabled=false});$('answers').appendChild(btn)});petSay(index===0?'Vamos nessa! Você consegue! 💪':'Boa! Próxima perguntinha!')}
+      $('questionArea').addEventListener('click',(event)=>{if(event.target.id!=='audioBtn')return;const q=stages[currentStage].questions[index];if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){$('audioBtn').textContent='Áudio indisponível';return}window.speechSynthesis.cancel();const voice=new SpeechSynthesisUtterance(q.say);voice.lang='en-US';voice.rate=.88;window.speechSynthesis.speak(voice);$('audioBtn').textContent='🔊 Tocando…';voice.onend=()=>{$('audioBtn').textContent='🔊 Ouvir pronúncia'};voice.onerror=()=>{$('audioBtn').textContent='Tente tocar novamente'}});
+      $('continueBtn').addEventListener('click',()=>{if(finished){if(currentStage+1<stages.length){start(currentStage+1)}else{close()}return}const qs=stages[currentStage].questions;if($('continueBtn').textContent==='Conferir resposta'){if(chosen<0)return;const q=qs[index],correct=chosen===q.correct;document.querySelectorAll('.answer').forEach((b,i)=>{if(i===q.correct)b.classList.add('correct');else if(i===chosen&&!correct)b.classList.add('wrong');b.disabled=true});$('feedback').textContent=correct?q.good:q.bad;$('feedback').className='feedback show '+(correct?'good':'bad');if(correct){score++;energy=Math.min(100,energy+8);petSay('Oba! Você acertou! ✨')}else{hearts=Math.max(0,hearts-1);energy=Math.max(0,energy-8);$('hearts').textContent=hearts;petSay('Não desanima, vamos tentar! 💛')}$('continueBtn').textContent=index===qs.length-1?'Ver resultado':'Continuar';return}index++;render()});
+      function showFinish(){finished=true;const qs=stages[currentStage].questions,wasComplete=currentStage<done;earnedThisRun=wasComplete?0:score*10;if(!wasComplete){done=Math.max(done,currentStage+1);xp+=earnedThisRun}updatePath();$('lessonProgress').style.width='100%';const hasNext=currentStage+1<stages.length;$('questionArea').innerHTML='<div class="finish"><div class="big">'+(score===qs.length?'🏆':pets[pet].emoji)+'</div><div class="eyebrow">Etapa '+(currentStage+1)+' concluída</div><h2>'+(score===qs.length?'Mandou bem demais!':'Você deu mais um passo!')+'</h2><p>Você acertou <strong>'+score+' de '+qs.length+'</strong> e ganhou <strong>'+earnedThisRun+' XP</strong>. '+pets[pet].name+' está orgulhoso de você.</p></div>';$('hearts').textContent=hearts;$('continueBtn').disabled=false;$('continueBtn').textContent=hasNext?'Próxima etapa →':'Voltar à trilha';petSay(score===qs.length?'Você arrasou! 🎉':'Cada tentativa ensina! 🌱')}
+      function close(){ $('lessonScreen').classList.remove('open');document.body.classList.remove('in-lesson');window.scrollTo(0,0);if(window.speechSynthesis)window.speechSynthesis.cancel(); }
+      $('startBtn').addEventListener('click',()=>start());document.querySelectorAll('.lesson').forEach(b=>b.addEventListener('click',()=>start(Number(b.dataset.stage))));$('closeLesson').addEventListener('click',close);updatePath();
+    })();
+  </script>
+</body>
+</html>
